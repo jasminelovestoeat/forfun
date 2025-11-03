@@ -1,0 +1,364 @@
+@font-face {
+  font-family: 'Royal Signage';
+  src: url('RoyalSignage-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { 
+  height: 100%; 
+  font-family: 'Baloo 2', cursive; 
+  overflow-x: hidden; 
+}
+
+body { 
+  display: flex; 
+  flex-direction: column; 
+  background-size: cover;
+}
+
+/* Start of Navigation Bar */
+header {
+  background: #97322d;
+  padding: 15px 0;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  font-family: 'Baloo 2', cursive;
+  color: #fdfcf6;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  border: 2.5px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(#972d2d, #7a2121) padding-box,
+              linear-gradient(135deg, #fff6d5, #ffd700, #b8860b) border-box;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+nav a:hover {
+  color: #fffbe9;
+  background: linear-gradient(#a83a3a, #8a2929) padding-box,
+              linear-gradient(135deg, #ffe87c, #ffd700, #b8860b) border-box;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+nav li.active a {
+  color: #9e6200;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffe87c, #ffd700, #d4af37) padding-box,
+              linear-gradient(135deg, #ffe87c, #ffd700, #d4af37) border-box;
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.9);
+}
+
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  background: url("logo.png") no-repeat center/cover;
+  pointer-events: none;
+}
+/* End of Navigation Bar */
+
+/* Start of Hero 1 */
+.hero-fusion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url(adambg.jpg);
+  position: relative;
+  flex-direction: column;
+  padding-bottom: 20px;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.fusion-container {
+  position: relative;
+  height: 520px;
+  overflow: visible;
+}
+
+:root {
+  --slide-dur: 2s;
+  --glow-dur: 2s;
+  --glow-color: 255, 255, 0;
+}
+
+#fusionLeft, #fusionRight {
+  position: absolute;
+  height: 220px;
+  width: auto;
+  filter: drop-shadow(0 0 0 rgba(var(--glow-color), 0));
+  will-change: transform, filter;
+  z-index: 3;
+}
+
+#fusionLeft {
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-600px);
+  animation: leftIn var(--slide-dur) ease-in-out forwards,
+             fusionGlow var(--glow-dur) ease-in-out var(--slide-dur) forwards;
+}
+
+#fusionRight {
+  bottom: 80px;
+  right: 50%;
+  transform: translateX(600px);
+  animation: rightIn var(--slide-dur) ease-in-out forwards,
+             fusionGlow var(--glow-dur) ease-in-out var(--slide-dur) forwards;
+}
+
+@keyframes leftIn {
+  from { transform: translateX(-800px); }
+  to { transform: translateX(-315px); }
+}
+
+@keyframes rightIn {
+  from { transform: translateX(800px); }
+  to { transform: translateX(315px); }
+}
+
+@keyframes fusionGlow {
+  0%   { filter: drop-shadow(0 0 0 rgba(var(--glow-color), 0)); }
+  40%  { filter: drop-shadow(0 0 60px rgba(var(--glow-color), 1)); }
+  70%  { filter: drop-shadow(0 0 90px rgba(var(--glow-color), 0.8)); }
+  100% { filter: drop-shadow(0 0 50px rgba(var(--glow-color), 0.6)); }
+}
+
+.fusion-container::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:150px;
+  transform:translate(-50%, 0) scale(0.2);
+  width:250px;
+  aspect-ratio:1/1;
+  border-radius:50%;
+  background: radial-gradient(circle,
+              rgba(var(--glow-color), 1) 0%,
+              rgba(var(--glow-color), 0.7) 40%,
+              rgba(var(--glow-color), 0) 80%);
+  opacity:0;
+  filter: blur(20px);
+  pointer-events:none;
+  z-index:2;
+  animation: shockwave 1s ease-out var(--slide-dur) forwards;
+}
+
+@keyframes shockwave {
+  0%   { opacity:0; transform:translate(-50%,0) scale(0.2); }
+  30%  { opacity:1; transform:translate(-50%,0) scale(1.2); }
+  60%  { opacity:0.8; transform:translate(-50%,0) scale(2.5); }
+  100% { opacity:0; transform:translate(-50%,0) scale(4); }
+}
+
+#fusion-text {
+  font-family: 'Royal Signage', serif;
+  font-size: clamp(24px, 4vw, 32px);
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease-in;
+  color: #EFCB68;
+  border: 4px double #EFCB68;
+  background-color: #174C4F;
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6) inset;
+}
+
+#fusion-text.show { opacity: 1; }
+/* End of Hero 1 */
+
+/* Start of Hero 2 */
+@font-face {
+  font-family: 'CS Hecate Demo';
+  src: url('CSHecate-Regular_demo.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  font-family: Arial, sans-serif;
+  padding: 100px 40px;
+  background: url(donatewall.jpg);
+  color: #f8f9fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.section h2 {
+  font-family: 'CS Hecate Demo', sans-serif;
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: #d4af37;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #d4af37;
+  margin: 15px auto;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  margin: 50px auto 0;
+  flex-wrap: nowrap;
+  max-width: 1500px;
+  padding: 0 20px;
+}
+
+.step {
+  flex: 1 1 0;
+  max-width: 360px;
+  min-height: 380px;
+  background: #1b263b;
+  padding: 60px 25px 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+.step.reveal {
+  animation: slideIn 0.8s ease forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.step::before {
+  content: attr(data-step);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d4af37;
+  color: #0d1b2a;
+  font-size: 18px;
+  font-weight: bold;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.step img {
+  height: 120px;
+  margin-bottom: 20px;
+  filter: brightness(0.9);
+}
+
+.step img.animate-icon {
+  animation: bounceScale 0.6s ease;
+}
+
+.step img.hover-pop {
+  animation: popBounce 0.6s ease;
+}
+
+@keyframes bounceScale {
+  0% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.1) translateY(-10px); }
+  60% { transform: scale(1.05) translateY(5px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes popBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  60% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+.step h3 {
+  color: #d4af37;
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.step p {
+  font-size: 16px;
+  color: #e0c097;
+  line-height: 1.6;
+}
+
+.arrow {
+  font-size: 40px;
+  color: #d4af37;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+.arrow-1 { animation-delay: 0.3s; }
+.arrow-2 { animation-delay: 0.5s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 50px;
+  padding: 14px 28px;
+  background: linear-gradient(90deg, #d4af37, #e0c097);
+  color: #0d1b2a;
+  font-size: 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+  transition: transform 0.2s ease;
+}
+.cta-btn:hover { transform: scale(1.05); }
+/* End of Hero 2 */

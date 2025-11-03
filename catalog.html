@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakery Navigation</title>
+<link rel="stylesheet" href="src/assets/catalog.css" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<header>
+  <nav>
+    <ul>
+      <li class="active"><a href="index.html">About Us</a></li>
+      <li><a href="collections.html">Collections</a></li>
+      <li><a href="catalog.html">Catalogs</a></li>
+      <li class="logo"><div class="logo-circle"></div></li>
+      <li><a href="donation.html">Donate</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="cart"><a href="cart.html">Cart (0)</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero-fusion">
+  <div class="fusion-container">
+    <div class="flower-row">
+      <img src="src/assets/flower1.png" alt="Flower 1">
+      <img src="src/assets/flower2.png" alt="Flower 2">
+      <img src="src/assets/flower3.png" alt="Flower 3">
+      <img src="src/assets/flower4.png" alt="Flower 4">
+      <img src="src/assets/flower5.png" alt="Flower 5">
+      <img src="src/assets/flower6.png" alt="Flower 6">
+      <img src="src/assets/flower7.png" alt="Flower 7">
+    </div>
+    <div class="mini-painting top-left">
+      <img src="src/assets/painting1.png" alt="Mini Painting 1">
+    </div>
+    <div class="mini-painting top-right">
+      <img src="src/assets/painting2.png" alt="Mini Painting 2">
+    </div>
+    <div class="mini-painting bottom-left">
+      <img src="src/assets/painting3.png" alt="Mini Painting 3">
+    </div>
+    <div class="mini-painting bottom-right">
+      <img src="src/assets/painting4.png" alt="Mini Painting 4">
+    </div>
+    <div class="mini-painting left-center">
+      <img src="src/assets/painting5.png" alt="Mini Painting 5">
+    </div>
+    <div class="mini-painting right-center">
+      <img src="src/assets/painting6.png" alt="Mini Painting 6">
+    </div>
+    
+    <div class="flower-box">
+      <img src="src/assets/nature.jpg" alt="Flower Decoration" class="flower-img">
+    </div>
+    
+    <div class="swing-container">
+      <img src="src/assets/woman.png" alt="Swinging Woman" class="swing-woman">
+    </div>
+    <h1 class="hero-title">Welcome to My Gallery</h1>
+  </div>
+</section>
+
+<section class="gallery-room">
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+  <h2 class="collection-title">Our Collection</h2>
+  <div class="wall-grid" id="gallery"></div>
+  <div id="pagination"></div>
+</section>
+
+<div class="modal" id="popup-modal">
+  <div class="modal-content">
+    <div class="modal-left">
+      <img src="src/assets/sample.png" class="char-default">
+      <img src="src/assets/sample1.png" class="char-hover">
+    </div>
+    <div class="modal-right">
+      <div class="modal-price" id="popup-price"></div>
+      <div class="logo-box"><h2 id="popup-title">Title</h2></div>
+      <div class="mini-photos"></div>
+      <div class="flip-card" id="flipCard">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <div class="coordinates-inner">
+              <span>Style Deets</span>
+              <small>(click to flip)</small>
+              <div class="divider"></div>
+              <ul></ul>
+            </div>
+          </div>
+          <div class="flip-card-back">
+            <div class="coordinates-inner">
+              <h3 id="chart-title">Size Chart</h3>
+              <div class="divider"></div>
+              <table class="size-chart">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Expanded image overlay -->
+<div id="img-expand" class="img-expand">
+  <span class="close-expand">&times;</span>
+  <img class="expand-content" id="expanded-img">
+</div>
+
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+<script>
+const clothesDB = [
+  { 
+    name: "Broderie Anglaise Trim Cami Top", 
+    image: "src/assets/popModal1.png", 
+    hoverImage: "src/assets/popModal1_2.png",
+    miniImages: [
+      "src/assets/miniphoto1.jpg",
+      "src/assets/miniphoto1_2.jpg",
+      "src/assets/miniphoto1_3.jpg",
+      "src/assets/miniphoto1_4.jpg"
+    ],
+    styleDeets: {
+      "Composition":"100% Cotton",
+      "Fit Type":"Regular",
+      "Chest Pad":"No Padding",
+      "Lining":"Unlined",
+      "Length":"Regular",
+      "Neckline":"Sweetheart",
+      "Occasion":"Daily Casual",
+      "Pattern":"Checks"
+    },
+    sizeChart: [
+      ["S","113","86","71", "49"]
+    ],
+    price: "98.00"
+  },
+  { 
+    name: "Tartan Trim Knotted Midi Skirt", 
+    image: "src/assets/popModal2.png", 
+    hoverImage: "src/assets/popModal2_2.png",
+    miniImages: [
+      "src/assets/miniphoto2.jpg",
+      "src/assets/miniphoto2_2.jpg",
+      "src/assets/miniphoto2_3.jpg",
+      "src/assets/miniphoto2_4.jpg"
+    ],
+    styleDeets: {
+      "Composition":"65% Polyester, 30% Viscose, 5% Elastane",
+      "Fit Type":"Oversized",
+      "Waist Line":"Mid Rise",
+      "Lining":"Unlined",
+      "Length":"Knee Length",
+      "Pocket":"No",
+      "Occasion":"Daily Casual",
+      "Pattern":"Checks",
+      "Pattern Detail":"Tartan",
+      "Clothing Details":"Knotted, Lettuce Trim, Ruffle Hem"
+    },
+    sizeChart: [
+      ["S","392","70","95", "64.5"]
+    ],
+    price: "216.00"
+  },
+  { 
+    name: "Plaid Roll Hem Straight Leg Jeans", 
+    image: "src/assets/popModal3.png", 
+    hoverImage: "src/assets/popModal3_2.png",
+    miniImages: [
+      "src/assets/miniphoto3.jpg",
+      "src/assets/miniphoto3_2.jpg",
+      "src/assets/miniphoto3_3.jpg",
+      "src/assets/miniphoto3_4.jpg"
+    ],
+    styleDeets: {
+      "Composition": "55% Cotton, 23% Polyester, 20% Lyocell, 2% Elastane",
+      "Fit Type": "Oversized",
+      "Waist Line": "Mid Rise",
+      "Pant Leg Style": "Straight Leg Trousers",
+      "Length": "Long",
+      "Pocket": "Yes",
+      "Occasion": "Daily Casual",
+      "Pattern Type": "Solid",
+      "Clothing Details": "Button, Pocket, Zipper"
+    },
+    sizeChart: [
+      ["S","31","72","97","107","79","62"]
+    ],
+    price: "226.00"
+  },
+  { 
+    name: "Bowknot Tiered Ruffle Mini Dress", 
+    image: "src/assets/popModal4.png", 
+    hoverImage: "src/assets/popModal4_2.png",
+    miniImages: [
+      "src/assets/miniphoto4.jpg",
+      "src/assets/miniphoto4_2.jpg",
+      "src/assets/miniphoto4_3.jpg",
+      "src/assets/miniphoto4_4.jpg"
+    ],
+    styleDeets: {
+      "Composition": "76% Recycled Polyester, 20% Cotton, 4% Viscose",
+      "Fit Type": "Regular",
+      "Waist Line": "High Rise",
+      "Chest Pad": "No Padding",
+      "Lining": "Unlined",
+      "Length": "Short",
+      "Neckline": "Collarless",
+      "Pocket": "No",
+      "Occasion": "Daily Casual",
+      "Pattern Type": "Checks",
+      "Pattern Detail": "Gingham",
+      "Clothing Detail": "Bowknot, Ruffle"
+    },
+    sizeChart: [
+      ["S","334","-","82","97","135","190","85"]
+    ],
+    price: "187.00"
+  },
+];
+
+const gallery = document.getElementById("gallery");
+const pagination = document.getElementById("pagination");
+const popupModal = document.getElementById("popup-modal");
+const popupTitle = document.getElementById("popup-title");
+const flipCard = document.getElementById("flipCard");
+const modalLeft = document.querySelector(".modal-left");
+const miniPhotos = document.querySelector(".mini-photos");
+const frontList = document.querySelector(".flip-card-front ul");
+const backTableBody = document.querySelector(".flip-card-back tbody");
+const popupPrice = document.getElementById("popup-price");
+const chartTitle = document.getElementById("chart-title");
+const expandModal = document.getElementById("img-expand");
+const expandImg = document.getElementById("expanded-img");
+const closeExpand = document.querySelector(".close-expand");
+
+const itemsPerPage = 9;
+let currentPage = 1;
+
+function renderGallery(page){
+  gallery.innerHTML = "";
+  const start = (page-1)*itemsPerPage;
+  const items = clothesDB.slice(start, start+itemsPerPage);
+  items.forEach(item => {
+    gallery.innerHTML += `
+      <div class="art-piece">
+        <div class="art-frame">
+          <img src="${item.image}" class="main-img">
+          <img src="${item.hoverImage}" class="hover-img">
+        </div>
+        <div class="art-plaque">${item.name}</div>
+      </div>
+    `;
+  });
+  renderPagination();
+}
+
+function renderPagination(){
+  pagination.innerHTML = "";
+  const totalPages = Math.ceil(clothesDB.length/itemsPerPage);
+  for(let i=1;i<=totalPages;i++){
+    const btn = document.createElement("span");
+    btn.textContent = i;
+    btn.className = "page-link" + (i===currentPage?" active":"");
+    btn.addEventListener("click",()=>{ currentPage=i; renderGallery(currentPage); });
+    pagination.appendChild(btn);
+  }
+}
+
+function renderSizeChart(sizeChart, itemName) {
+  const thead = document.querySelector(".flip-card-back thead");
+  backTableBody.innerHTML = "";
+  thead.innerHTML = "";
+
+  if (!sizeChart.length) return;
+
+  let headers = [];
+  let type = "";
+  const lowerName = itemName.toLowerCase();
+
+  if (lowerName.includes("top") || lowerName.includes("cami") || lowerName.includes("blouse")) {
+    type = "Top";
+  } else if (lowerName.includes("dress")) {
+    type = "Dress";
+  } else if (lowerName.includes("skirt")) {
+    type = "Skirt";
+  } else if (lowerName.includes("pants") || lowerName.includes("trousers") || lowerName.includes("jeans")) {
+    type = "Pants";
+  } else {
+    type = "Unknown";
+  }
+
+  if (type === "Top") {
+    headers = ["Size", "Bottom Width", "Bust", "Waist", "Body Length"];
+  } else if (type === "Dress") {
+    headers = ["Size", "Bottom Width", "Shoulder", "Bust", "Waist", "Hips", "Sleeve Length", "Body Length"];
+  } else if (type === "Skirt") {
+    headers = ["Size", "Leg Opening", "Waist", "Hips", "Bottom Length"];
+  } else if (type === "Pants") {
+    headers = ["Size", "Leg Opening", "Waist", "Hips", "Bottom Length", "Inseam Length", "Thigh"];
+  } else {
+    headers = Array.from({ length: sizeChart[0].length }, (_, i) => `Col ${i+1}`);}
+  
+  chartTitle.textContent = `${type} Size Chart`;
+
+  const headerRow = document.createElement("tr");
+  headers.forEach(h => {
+    const th = document.createElement("th");
+    th.textContent = h;
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+
+  sizeChart.forEach(row => {
+    const tr = document.createElement("tr");
+    row.forEach(cell => {
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    backTableBody.appendChild(tr);
+  });
+}
+
+renderGallery(currentPage);
+
+document.addEventListener("click", e=>{
+  const art = e.target.closest(".art-piece");
+  if(!art) return;
+
+  const itemName = art.querySelector(".art-plaque").innerText;
+  const itemData = clothesDB.find(i=>i.name===itemName);
+  if(!itemData) return;
+
+  popupTitle.innerText = itemData.name;
+  popupPrice.innerText = `RM ${itemData.price}`;
+  modalLeft.querySelector(".char-default").src = itemData.image;
+  modalLeft.querySelector(".char-hover").src = itemData.hoverImage;
+
+  miniPhotos.innerHTML = "";
+  itemData.miniImages.forEach(src=>{
+    const img = document.createElement("img");
+    img.src = src;
+    miniPhotos.appendChild(img);
+  });
+
+  frontList.innerHTML = "";
+  Object.entries(itemData.styleDeets).forEach(([key,value])=>{
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${key}:</b> ${value}`;
+    frontList.appendChild(li);
+  });
+
+  renderSizeChart(itemData.sizeChart, itemData.name);
+
+  popupModal.style.display = "flex";
+  flipCard.classList.remove("flipped");
+});
+
+popupModal.onclick = e=>{
+  if(e.target.classList.contains("modal")){
+    popupModal.style.display="none";
+    flipCard.classList.remove("flipped");
+  }
+};
+
+flipCard.onclick = ()=> flipCard.classList.toggle("flipped");
+
+// Mini photos expand
+miniPhotos.addEventListener("click", e => {
+  if (e.target.tagName === "IMG") {
+    expandModal.style.display = "flex";
+    expandImg.src = e.target.src;
+  }
+});
+
+closeExpand.onclick = () => {
+  expandModal.style.display = "none";
+};
+
+expandModal.onclick = e => {
+  if (e.target === expandModal) {
+    expandModal.style.display = "none";
+  }
+};
+</script>
+</body>
+</html>
